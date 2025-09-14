@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopCity - Buy & Sell</title>
+    <!-- Google Fonts for a modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Styling */
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #ff9f43;
+            --accent-color: #1e90ff;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            transition: background-color 0.3s;
+        }
+
+        /* --- Login Page --- */
+        #login-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #login-page h1 {
+            color: white;
+            font-size: 4rem;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+        }
+
+        #login-btn {
+            display: flex;
+            align-items: center;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            background-color: white;
+            color: var(--dark-color);
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        #login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        #login-btn svg {
+            width: 24px;
+            height: 24px;
+            margin-right: 12px;
+        }
+
+        /* --- Main Page --- */
+        #main-page {
+            display: none;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .welcome-message {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .search-container {
+            display: flex;
+            background-color: white;
+            border-radius: 50px;
+            padding: 5px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        #search-bar {
+            width: 350px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        #user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        #user-photo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 3px solid white;
+            cursor: pointer;
+        }
+
+        #logout-btn {
+            padding: 10px 20px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        #logout-btn:hover {
+            background-color: #1676d3;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: var(--light-color);
+            padding: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        nav .category {
+            color: var(--dark-color);
+            text-decoration: none;
+            margin: 0 25px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        nav .category::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary-color);
+            transition: width 0.3s;
+        }
+
+        nav .category:hover {
+            color: var(--primary-color);
+        }
+
+        nav .category:hover::after {
+            width: 100%;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        #product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-card .category-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-info h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.4rem;
+        }
+
+        .product-info p {
+            color: #666;
+            margin: 0 0 15px 0;
+            flex-grow: 1;
+        }
+
+        .product-info .price {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .product-actions button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .buy-now-btn {
+             background-color: var(--accent-color);
+             color: white;
+        }
+        .buy-now-btn:hover {
+            background-color: #1676d3;
+        }
+
+        .edit-btn, .delete-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+        .edit-btn svg, .delete-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        footer {
+            background: linear-gradient(90deg, var(--dark-color), #555);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        #sell-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            cursor: pointer;
+            z-index: 1001;
+            transition: transform 0.3s;
+        }
+        #sell-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- Modal --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .close-btn {
+            color: #aaa;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .modal-content h2 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        #image-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+            max-height: 250px;
+            overflow-y: auto;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+
+        #image-options img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 3px solid transparent;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        #image-options img.selected {
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .modal-content input, .modal-content textarea, .modal-content select {
+            width: calc(100% - 20px);
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+
+        #finish-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        /* Message Box */
+        .message-box {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 3000;
+            opacity: 0;
+            transform: translateY(-30px);
+            transition: opacity 0.4s, transform 0.4s;
+        }
+        
+        .message-box.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Login Page -->
+    <div id="login-page">
+        <h1>ShopCity</h1>
+        <button id="login-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"></path><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"></path><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.222,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"></path><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.574l6.19,5.238C42.012,35.619,44,30.035,44,24C44,22.659,43.862,21.35,43.611,20.083z"></path></svg>
+            Sign in with Google
+        </button>
+    </div>
+
+    <!-- Main Content Page -->
+    <div id="main-page">
+        <header>
+            <div class="welcome-message">ShopCity</div>
+            <div class="search-container">
+                <input type="text" id="search-bar" placeholder="Search for products, brands and more">
+            </div>
+            <div id="user-info">
+                <img id="user-photo" src="" alt="User Photo">
+                <button id="logout-btn">Logout</button>
+            </div>
+        </header>
+
+        <nav>
+            <a href="#" class="category" data-category="All">All</a>
+            <a href="#" class="category" data-category="Groceries">Groceries</a>
+            <a href="#" class="category" data-category="Accessories">Accessories</a>
+            <a href="#" class="category" data-category="Home">Home</a>
+            <a href="#" class="category" data-category="Medicines">Medicines</a>
+        </nav>
+
+        <main>
+            <div id="product-grid"></div>
+        </main>
+
+        <footer>
+            <div class="about-section">
+                <p>Done By Rahul Raj and Guru Prakash</p>
+                <p>Specially For Cities..</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">App Review</a> |
+                <a href="#">Orders and Places</a>
+            </div>
+        </footer>
+        
+        <button id="sell-btn">SELL</button>
+    </div>
+
+    <!-- Sell Product Modal -->
+    <div id="sell-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-title">Sell Your Product</h2>
+            <input type="hidden" id="product-id"> <!-- For editing -->
+            
+            <h3>Choose Product Image</h3>
+            <div id="image-options"></div>
+
+            <input type="text" id="product-name" placeholder="Product Name (e.g., Organic Apples)" required>
+             <select id="product-category">
+                <option value="Groceries">Groceries</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Home">Home</option>
+                <option value="Medicines">Medicines</option>
+            </select>
+            <textarea id="product-desc" placeholder="Product Description (optional)"></textarea>
+            <input type="number" id="product-price" placeholder="Price in Rupees" required>
+            <button id="finish-btn">Finish</button>
+        </div>
+    </div>
+    
+    <!-- Custom Message Box -->
+    <div id="message-box" class="message-box"></div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <script>
+        // =================================================================
+        // IMPORTANT: PASTE YOUR FIREBASE CONFIGURATION OBJECT HERE
+        // =================================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyClqNro7NVtcyP6It2GAUVQxgsvo8-fqCQ",
+            authDomain: "cityshopping-4c666.firebaseapp.com",
+            projectId: "cityshopping-4c666",
+            storageBucket: "cityshopping-4c666.firebasestorage.app",
+            messagingSenderId: "788972612777",
+            appId: "1:788972612777:web:68e880202d26260eadcdb8",
+            measurementId: "G-9QXNB2NZZM"
+        };
+
+        // =================================================================
+        // PASTE YOUR IMAGE URLS HERE FOR THE "CHOOSE PRODUCTS" OPTION
+        // I will add thousands of URL so you make a code like adjustable
+        // Just keep adding valid image URLs to this array.
+        // =================================================================
+        const productImages = [
+            "https://img.etimg.com/thumb/width-1200,height-900,imgsize-56196,resizemode-75,msid-95423774/magazines/panache/5-reasons-why-tomatoes-should-be-your-favourite-fruit-this-year.jpg", // Groceries
+            "https://www.jiomart.com/images/product/original/590001788/nutrafresh-potato-low-sugar-2-kg-product-images-o590001788-p590001788-0-202408132027.jpg?im=Resize=(420,420)", // Fresh
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbr0EeZYqua5gLGiEFnKulwDpoKYIyysYZ5Q&s", // Fresh
+            //"https://images.unsplash.com/photo-1571771894821-32d10a95b433?w=500&q=80", // Fresh 
+        ];
+
+        // --- Firebase Initialization ---
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        const provider = new firebase.auth.GoogleAuthProvider();
+
+        // --- DOM Elements ---
+        const loginPage = document.getElementById('login-page');
+        const mainPage = document.getElementById('main-page');
+        const loginBtn = document.getElementById('login-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const userPhoto = document.getElementById('user-photo');
+        const productGrid = document.getElementById('product-grid');
+        const sellBtn = document.getElementById('sell-btn');
+        const sellModal = document.getElementById('sell-modal');
+        const closeBtn = document.querySelector('.close-btn');
+        const finishBtn = document.getElementById('finish-btn');
+        const imageOptions = document.getElementById('image-options');
+        const searchBar = document.getElementById('search-bar');
+        const categories = document.querySelectorAll('.category');
+        
+        let allProducts = []; // To store all products for client-side filtering
+        let currentUser = null;
+        let selectedImageUrl = '';
+        
+        // --- Custom Message Box Function ---
+        function showMessage(message) {
+            const msgBox = document.getElementById('message-box');
+            msgBox.textContent = message;
+            msgBox.classList.add('show');
+            setTimeout(() => {
+                msgBox.classList.remove('show');
+            }, 3000);
+        }
+
+        // --- Authentication Logic ---
+        auth.onAuthStateChanged(user => {
+            if (user) {
+                currentUser = user;
+                loginPage.style.display = 'none';
+                mainPage.style.display = 'block';
+                userPhoto.src = user.photoURL;
+                listenForProducts();
+                // We don't want to re-login on next visit, so we let Firebase handle session persistence.
+            } else {
+                currentUser = null;
+                loginPage.style.display = 'flex';
+                mainPage.style.display = 'none';
+            }
+        });
+
+        loginBtn.addEventListener('click', () => {
+            auth.signInWithPopup(provider).catch(error => console.error("Auth Error:", error));
+        });
+
+        logoutBtn.addEventListener('click', () => {
+            auth.signOut();
+        });
+
+        // --- Product Display & Filtering ---
+        function listenForProducts() {
+            db.collection('products').orderBy('createdAt', 'desc').onSnapshot(snapshot => {
+                allProducts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                displayProducts(allProducts);
+            }, error => console.error("Error fetching products:", error));
+        }
+
+        function displayProducts(products) {
+            productGrid.innerHTML = '';
+            if (products.length === 0) {
+                productGrid.innerHTML = `<p>No products found. Be the first to sell!</p>`;
+                return;
+            }
+
+            products.forEach(product => {
+                const isOwner = currentUser && product.sellerId === currentUser.uid;
+                const ownerControls = `
+                    <div class="owner-controls">
+                        <button class="edit-btn" onclick="openEditModal('${product.id}')" title="Edit">
+                            <svg fill="#000000" viewBox="0 0 32 32"><path d="M27.246 10.04L22.115 4.908 24.363 2.66c.902-.902 2.422-.902 3.324 0l-1.789 1.79 1.789-1.79c.902.903.902 2.422 0 3.324l-2.248 2.248-2.242 2.242.003-.004zM19.998 7.025l5.13 5.13-13.308 13.308-5.13-5.13L19.998 7.025zM4.173 23.418l5.13 5.13-6.413 1.283 1.283-6.413z"></path></svg>
+                        </button>
+                        <button class="delete-btn" onclick="deleteProduct('${product.id}')" title="Delete">
+                           <svg fill="#E53935" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"></path></svg>
+                        </button>
+                    </div>`;
+
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="category-tag">${product.category}</div>
+                    <img src="${product.imageUrl}" alt="${product.name}" onerror="this.src='https://placehold.co/600x400/EEE/31343C?text=Image+Not+Found'">
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p>${product.description || ''}</p>
+                        <div class="price">₹${product.price}</div>
+                        <div class="product-actions">
+                             <button class="buy-now-btn" onclick="buyProduct('${product.id}')">Buy Now</button>
+                            ${isOwner ? ownerControls : ''}
+                        </div>
+                    </div>
+                `;
+                productGrid.appendChild(productCard);
+            });
+        }
+
+        searchBar.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const filteredProducts = allProducts.filter(p => 
+                p.name.toLowerCase().includes(searchTerm) ||
+                (p.description && p.description.toLowerCase().includes(searchTerm)) ||
+                p.category.toLowerCase().includes(searchTerm)
+            );
+            displayProducts(filteredProducts);
+        });
+        
+        categories.forEach(cat => {
+            cat.addEventListener('click', (e) => {
+                e.preventDefault();
+                const category = e.target.dataset.category;
+                if(category === "All") {
+                    displayProducts(allProducts);
+                } else {
+                    const filtered = allProducts.filter(p => p.category === category);
+                    displayProducts(filtered);
+                }
+            });
+        });
+
+        // --- Sell/Edit Product Modal Logic ---
+        function openSellModal() {
+            sellModal.style.display = 'block';
+            document.getElementById('modal-title').textContent = 'Sell Your Product';
+            document.getElementById('product-id').value = '';
+            document.getElementById('product-name').value = '';
+            document.getElementById('product-desc').value = '';
+            document.getElementById('product-price').value = '';
+            document.getElementById('product-category').value = 'Groceries';
+            selectedImageUrl = '';
+            populateImageOptions();
+        }
+
+        function openEditModal(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (!product) return;
+            
+            sellModal.style.display = 'block';
+            document.getElementById('modal-title').textContent = 'Edit Your Product';
+            document.getElementById('product-id').value = product.id;
+            document.getElementById('product-name').value = product.name;
+            document.getElementById('product-desc').value = product.description;
+            document.getElementById('product-price').value = product.price;
+            document.getElementById('product-category').value = product.category;
+            selectedImageUrl = product.imageUrl;
+            populateImageOptions(product.imageUrl);
+        }
+        
+        sellBtn.addEventListener('click', openSellModal);
+
+        closeBtn.addEventListener('click', () => sellModal.style.display = 'none');
+        window.addEventListener('click', (event) => {
+            if (event.target == sellModal) sellModal.style.display = 'none';
+        });
+
+        function populateImageOptions(currentImageUrl = '') {
+            imageOptions.innerHTML = '';
+            productImages.forEach(url => {
+                const img = document.createElement('img');
+                img.src = url;
+                img.alt = "Product image option";
+                if (url === currentImageUrl) {
+                    img.classList.add('selected');
+                }
+                img.onclick = () => {
+                    document.querySelectorAll('#image-options img').forEach(i => i.classList.remove('selected'));
+                    img.classList.add('selected');
+                    selectedImageUrl = url;
+                };
+                imageOptions.appendChild(img);
+            });
+        }
+        
+        finishBtn.addEventListener('click', () => {
+            const productId = document.getElementById('product-id').value;
+            const product = {
+                name: document.getElementById('product-name').value,
+                description: document.getElementById('product-desc').value,
+                price: Number(document.getElementById('product-price').value),
+                category: document.getElementById('product-category').value,
+                imageUrl: selectedImageUrl,
+                sellerId: currentUser.uid,
+                sellerName: currentUser.displayName
+            };
+
+            if (!product.name || !product.price || !product.imageUrl) {
+                showMessage('Please fill name, price, and choose an image.');
+                return;
+            }
+
+            if (productId) { // Editing existing product
+                db.collection('products').doc(productId).update(product)
+                    .then(() => {
+                        showMessage('Product updated successfully!');
+                        sellModal.style.display = 'none';
+                    })
+                    .catch(error => console.error("Error updating product: ", error));
+            } else { // Adding new product
+                product.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+                db.collection('products').add(product)
+                    .then(() => {
+                        showMessage('Product uploaded successfully!');
+                        sellModal.style.display = 'none';
+                    })
+                    .catch(error => console.error("Error adding product: ", error));
+            }
+        });
+        
+        // --- Product Actions ---
+        window.deleteProduct = function(productId) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                db.collection('products').doc(productId).delete()
+                    .then(() => showMessage('Product deleted.'))
+                    .catch(error => console.error("Error deleting product:", error));
+            }
+        }
+        
+        window.buyProduct = function(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            showMessage(`Order placed for ${product.name}!`);
+            // In a real app, you'd create a new document in an 'orders' collection here.
+            // For example:
+            // db.collection('orders').add({
+            //     productId: productId,
+            //     productName: product.name,
+            //     buyerId: currentUser.uid,
+            //     sellerId: product.sellerId,
+            //     status: 'ordered',
+            //     orderedAt: firebase.firestore.FieldValue.serverTimestamp()
+            // });
+        }
+        
+        // Expose functions to global scope for onclick attributes
+        window.openEditModal = openEditModal;
+
+    </script>
+</body>
+</html>
